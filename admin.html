@@ -4,9 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
   <title>Candy Chop</title>
-
   <style>
     * {
       margin: 0;
@@ -18,7 +16,6 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #fff;
     }
 
     iframe {
@@ -30,27 +27,21 @@
     }
   </style>
 </head>
-
 <body>
-
   <iframe
-    id="site"
+    id="app"
     title="Candy Chop"
-    allow="clipboard-read; clipboard-write"
-    loading="eager">
+    allow="clipboard-read; clipboard-write">
   </iframe>
 
   <script>
-    const baseURL = "https://instant-admin-haven.lovable.app/admin";
-
+    const base = "https://instant-admin-haven.lovable.app";
     const path = window.location.pathname;
+    const query = window.location.search;
+    const hash = window.location.hash;
 
-    if (path.startsWith("/admin")) {
-      document.getElementById("site").src = baseURL + "/admin";
-    } else {
-      document.getElementById("site").src = baseURL;
-    }
+    document.getElementById("app").src =
+      base + path + query + hash;
   </script>
-
 </body>
 </html>
