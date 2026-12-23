@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,7 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Candy Chop Admin</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     html, body, iframe {
       width: 100%;
       height: 100%;
@@ -17,9 +23,25 @@
 </head>
 <body>
   <iframe
-    src="https://instant-admin-haven.lovable.app/admin"
+    id="app"
     title="Candy Chop Admin"
     allow="clipboard-read; clipboard-write">
   </iframe>
+
+  <script>
+    const base = "https://instant-admin-haven.lovable.app";
+
+    const iframe = document.getElementById("app");
+
+    iframe.src = base + "/admin";
+
+    window.addEventListener("message", function(event) {
+      if (event.origin !== base) return;
+
+      if (event.data?.type === "ADMIN_LOGIN_SUCCESS") {
+        iframe.src = base + "/admin/produits";
+      }
+    });
+  </script>
 </body>
 </html>
